@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Place Order</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+body{ font-family:'Poppins',sans-serif; background:#f7f7f7; margin:0; padding:20px; color:#222;}
+.box{ max-width:720px; margin:30px auto; background:#fff; padding:24px; border-radius:12px; box-shadow:0 6px 30px rgba(0,0,0,0.08); }
+h2{ margin-top:0; }
+label{ display:block; margin:12px 0 6px; font-weight:600; }
+input, textarea, select{ width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box; }
+.row{ display:flex; gap:12px; }
+.row .col{ flex:1; position:relative; }
+.actions{ margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:right; }
+.btn{ padding:12px 18px; border-radius:10px; border:none; cursor:pointer; color:white; font-weight:700; }
+.autocomplete-suggestions { border:1px solid #ddd; max-height:120px; overflow-y:auto; background:#fff; position:absolute; z-index:999; border-radius:6px; top:100%; left:0; right:0; }
+.autocomplete-suggestions div { padding:8px; cursor:pointer; }
+.autocomplete-suggestions div:hover { background:#f0f0f0; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Place Your Order</h2>
+  <p>
+    Product: <strong id="productName">Premium Product</strong> |
+    Price: <strong id="productPrice">₹499</strong>
+  </p>
+
+  <form id="orderForm" onsubmit="return false;">
+    <label for="name">Full Name</label>
+    <input id="name" required placeholder="Your name">
+
+    <label for="phone">Mobile Number</label>
+    <input id="phone" required placeholder="10 digit mobile">
+
+    <div class="row">
+      <div class="col">
+        <label for="city">City</label>
+        <input id="cityInput" placeholder="Type city">
+        <div id="citySuggestions" class="autocomplete-suggestions"></div>
+      </div>
+      <div class="col">
+        <label for="pincode">Pincode</label>
+        <input id="pincodeInput" placeholder="Type pincode">
+        <div id="pincodeSuggestions" class="autocomplete-suggestions"></div>
+      </div>
+    </div>
+
+    <label for="address">Address</label>
+    <textarea id="address" rows="3" placeholder="House no, area, landmark"></textarea>
+
+    <div class="actions">
+      <button class="btn" style="background:green;" onclick="openQR()">Pay using UPI QR</button>
+      <button class="btn" style="background:green;" onclick="sendWhatsApp()">Order on WhatsApp</button>
+    </div>
+  </form>
+</div>
+
+<script>
+// Product Info
+const Pname = " ";
+const Pprice = "499";
+const WHATSAPP_NUMBER = "919694332394";
+document.getElementById("productPrice").innerText = "₹" + Pprice;
+document.getElementById("productName").innerText = Pname;
+
+// Rajasthan Cities + Pincode List
+const rajasthanData = [
+{city:"Ajmer",pincode:"305001"},{city:"Alwar",pincode:"301001"},{city:"Banswara",pincode:"327001"},
+{city:"Baran",pincode:"325205"},{city:"Barmer",pincode:"344001"},{city:"Bharatpur",pincode:"321001"},
+{city:"Bhilwara",pincode:"311001"},{city:"Bikaner",pincode:"334001"},{city:"Chittorgarh",pincode:"312001"},
+{city:"Churu",pincode:"331001"},{city:"Dausa",pincode:"303303"},{city:"Dholpur",pincode:"328001"},
+{city:"Dungarpur",pincode:"314001"},{city:"Hanumangarh",pincode:"335512"},{city:"Jaipur",pincode:"302001"},
+{city:"Jaisalmer",pincode:"345001"},{city:"Jalore",pincode:"343001"},{city:"Jhalawar",pincode:"326001"},
+{city:"Jhunjhunu",pincode:"333001"},{city:"Jodhpur",pincode:"342001"},{city:"Karauli",pincode:"322241"},
+{city:"Kota",pincode:"324001"},{city:"Nagaur",pincode:"341001"},{city:"Pali",pincode:"306401"},
+{city:"Pratapgarh",pincode:"312605"},{city:"Rajsamand",pincode:"313326"},{city:"Sawai Madhopur",pincode:"322001"},
+{city:"Sikar",pincode:"332001"},{city:"Sirohi",pincode:"307001"},{city:"Tonk",pincode:"304001"},
+{city:"Udaipur",pincode:"313001"}
+];
+
+// Auto-fill previous order
+window.onload = () => {
+  const saved = JSON.parse(localStorage.getItem("lastOrder") || "{}");
+  if(saved.name) document.getElementById("name").value = saved.name;
+  if(saved.phone) document.getElementById("phone").value = saved.phone;
+  if(saved.city) document.getElementById("cityInput").value = saved.city;
+  if(saved.pincode) document.getElementById("pincodeInput").value = saved.pincode;
+  if(saved.address) document.getElementById("address").value = saved.address;
+};
+
+// Autocomplete Function
+function autocomplete(input, suggestionsDiv, key) {
+  input.addEventListener("input", function() {
+    const val = this.value.toLowerCase();
+    suggestionsDiv.innerHTML = "";
+    if(!val) return;
+    const list = rajasthanData.filter(item => item[key].toLowerCase().startsWith(val));
+    list.forEach(item => {
+      const div = document.createElement("div");
+      div.textContent = item[key];
+      div.addEventListener("click", function() {
+        input.value = item[key];
+        suggestionsDiv.innerHTML = "";
+        // Auto fill the other field
+        if(key==="city") document.getElementById("pincodeInput").value = item.pincode;
+        if(key==="pincode") document.getElementById("cityInput").value = item.city;
+      });
+      suggestionsDiv.appendChild(div);
+    });
+  });
+}
+
+// Apply autocomplete
+autocomplete(document.getElementById("cityInput"), document.getElementById("citySuggestions"), "city");
+autocomplete(document.getElementById("pincodeInput"), document.getElementById("pincodeSuggestions"), "pincode");
+
+// Get order data
+function getOrderData(){
+  return {
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    city: document.getElementById('cityInput').value.trim(),
+    pincode: document.getElementById('pincodeInput').value.trim(),
+    address: document.getElementById('address').value.trim()
+  };
+}
+
+// Validate order
+function validateOrder(){
+  const d = getOrderData();
+  if(!d.name || !d.phone){ alert("Enter name & phone"); return false; }
+  if(!d.city || !d.pincode){ alert("Select city and pincode"); return false; }
+  if(!d.address){ alert("Enter address"); return false; }
+  localStorage.setItem("lastOrder", JSON.stringify(d));
+  return d;
+}
+
+// QR payment
+function openQR(){
+  const d = validateOrder();
+  if(!d) return;
+  const oid = "ORD" + Date.now();
+  window.location.href = "qr.html?orderId=" + oid + "&price=" + Pprice;
+}
+
+// WhatsApp order
+function sendWhatsApp(){
+  const d = validateOrder();
+  if(!d) return;
+  const msg = `New Order:\nProduct: ${Pname}\nPrice: ₹${Pprice}\n\nName: ${d.name}\nPhone: ${d.phone}\nCity: ${d.city}\nPincode: ${d.pincode}\nAddress: ${d.address}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
+}
+</script>
+</body>
+</html>

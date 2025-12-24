@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Product Landing Page</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #f7f7f7; color:#222; }
+
+    header { background: #111; color: white; padding: 15px; text-align: center; font-size: 28px; font-weight: 700; }
+
+    .hero { 
+      background: url("hero.jpg") center/cover no-repeat; 
+      height: 25vh; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      padding: 0px; 
+      text-align: center; 
+      color: white;
+    }
+
+    .overlay { background: rgba(0,0,0,0.45); padding: 18px; border-radius: 10px; }
+    .hero h1{ font-size: 32px; margin:0; font-weight:800; }
+    .hero p{ margin:5px 0 12px; font-size:16px; }
+
+    .btn { padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-weight:700; }
+    .btn-buy { background:#ff6a00; color:white; }
+    .btn-whatsapp { background:#25d366; color:white; }
+
+    .section{ padding:25px 15px; max-width:1000px; margin:auto;}
+    .title{ text-align:center; font-size:26px; margin-bottom:15px; font-weight:700;}
+
+    .gallery { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      padding: 10px;
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .product-name { font-size: 16px; font-weight: 700; margin-top: 10px; }
+    .product-price { font-size: 15px; font-weight: 600; color: #ff6a00; margin: 4px 0 10px; }
+
+    .product-buttons {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .btn2 {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      font-size: 13px;
+    }
+    .btn-buy2 { background: #ff6a00; }
+    .btn-wa2 { background: #25d366; }
+
+    .features{ 
+      display:grid; 
+      gap:12px; 
+      grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); 
+      margin-top:20px; 
+    }
+
+    .card{ 
+      background:#fff; 
+      padding:18px; 
+      border-radius:10px; 
+      box-shadow:0 3px 15px rgba(0,0,0,0.08); 
+      text-align:center; 
+    }
+
+    .review{
+      background:#fff; 
+      margin-bottom:12px; 
+      padding:15px; 
+      border-radius:10px; 
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+      font-size:14px;
+    }
+
+    footer{ 
+      background:#111; 
+      color:white; 
+      padding:15px; 
+      margin-top:30px; 
+      text-align:center; 
+      font-size:14px;
+    }
+	
+	.off-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: red;
+  color: white;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.product-card {
+  position: relative;
+}
+
+.name { 
+ background: red;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      justify-content: center; 
+      align-items: center;
+      text-align: center; 
+     
+    }
+
+    .Showing { background: rgba(0,0,0,0.0); ; border-radius: ; }
+    .name h1{ font-size: 15px; margin:0; font-weight:800; }
+    .name p{ margin:5px 0 12px; font-size:12px; }
+	
+	
+	
+	
+	
+	.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.75);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 15px;
+  width: 80%;
+  max-width: 410px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.popup-img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.sizes button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #ff6a00;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.close {
+  font-size: 28px;
+  float: right;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+/* POPUP BACKGROUND */
+.popup{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+/* POPUP BOX */
+.popup-box{
+  width:90%;
+  max-width:350px;
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  position:relative;
+  animation:pop .3s ease;
+}
+
+@keyframes pop{
+  from{ transform:scale(0.6); opacity:0; }
+  to{ transform:scale(1); opacity:1; }
+}
+
+/* CLOSE BUTTON */
+.popup-close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* BIG IMAGE */
+.popup-img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+/* SIZE BUTTONS */
+.size-box{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.size-btn{
+  padding:8px 15px;
+  border:1px solid #000;
+  background:#fff;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.size-btn.active{
+  background:#000;
+  color:#fff;
+}
+
+/* PROCEED BUTTON */
+.proceed-btn{
+  width:100%;
+  padding:10px;
+  background:#28a745;
+  border:none;
+  color:#fff;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+  opacity:0.5;
+}
+
+.proceed-btn.active{
+  opacity:1;
+}
+
+/* POPUP */
+.popup-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-box{
+  background:#fff;
+  width:60%;
+  max-width:400px;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  position:relative;
+}
+
+.close-btn{
+  position:absolute;
+  right:10px;
+  top:5px;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* SIZE */
+.sizes{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.sizes span{
+  width:20%;
+  padding:12px 0;
+  margin:6px;
+  background:#eee;
+  border-radius:6px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.sizes span.active{
+  background:black;
+  color:white;
+}
+
+/* BUTTONS */
+.action-btns{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.action-btns button{
+  flex:1;
+  padding:14px;
+  font-size:17px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#buyBtn{background:black;color:#fff;}
+#waBtn{background:green;color:#fff;}
+
+button:disabled{opacity:.5;}
+
+
+
+.site-footer{
+  background:linear-gradient(135deg,#0f2027,#2c5364);
+  color:#fff;
+  padding:50px 20px 12px;
+  font-family:Poppins,sans-serif;
+}
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+
+
+.trust span{
+  display:block;
+  font-size:14px;
+  margin:4px 0;
+}
+
+.footer-social a{
+  width:36px;height:36px;
+  background:white;
+  color:#111;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-right:6px;
+}
+
+.payments span{
+  display:inline-block;
+  background:#203a43;
+  padding:6px 10px;
+  border-radius:8px;
+  margin:4px;
+  font-size:13px;
+}
+
+.newsletter{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:none;
+}
+
+.subscribe-btn{
+  width:100%;
+  margin-top:6px;
+  padding:8px;
+  background:#ffb400;
+  border:none;
+  border-radius:20px;
+}
+
+iframe{
+  width:100%;
+  height:160px;
+  border:none;
+  border-radius:10px;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:25px;
+  border-top:1px solid #555;
+  padding-top:10px;
+  font-size:14px;
+}
+
+/* CART */
+.cart-icon{
+  position:fixed;
+  bottom:90px;
+  right:20px;
+  background:#111;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:30px;
+  font-size:18px;
+}
+
+.cart-icon span{
+  background:white;
+  color:#111;
+  padding:2px 6px;
+  border-radius:50%;
+  font-size:12px;
+}
+
+/* WHATSAPP */
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:55px;
+  height:55px;
+  background:#25D366;
+  color:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+}
+
+/* ANIMATION */
+.animate-footer{
+  opacity:0;
+  transform:translateY(60px);
+  transition:.8s;
+}
+.animate-footer.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+
+
+.image-popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.image-popup img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:12px;
+  animation:zoomIn 0.3s ease;
+}
+
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:32px;
+  color:#fff;
+  cursor:pointer;
+}
+
+@keyframes zoomIn{
+  from{transform:scale(0.7);}
+  to{transform:scale(1);}
+}
+  </style>
+
+</head>
+<body>
+
+<header>Shoes Box <span>Jaipur</span></header>
+
+
+<section class="hero">
+  <div class="overlay">
+    <h1>Premium Product</h1>
+    <p>High Quality • Fast Delivery • Trusted Brand</p>
+
+    
+ <button class="btn btn-whatsapp"
+onclick="window.open('https://wa.me/919694332394?text=Hi%20I%20want%20to%20order%20from%20Shoes%20Box%20Jaipur','_blank')">
+WhatsApp Order
+</button>
+
+
+  </div>
+</section>
+
+<br>
+<br>
+<section class="name">
+  <div class="Showing">
+    <h1>"PUMA • ADIDAS • NIKE • RED TAPE • CAMPUS • REEBOK"</h1>
+    <p>Showing 1 – 2 of 2,216 results for Shoes for men </p>
+  </div>
+</section>
+<section class="section">
+
+  <div class="gallery">
+  
+<!-- PUMA --> 
+
+<div class="product-card" data-name="PUMA Sneakers For Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+     <img src="img1/puma1.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Sneakers For Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Turboglide Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma2.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Turboglide Sneakers For Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="PUMA 
+Zarsun Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma3.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Zarsun Sneakers For Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="PUMA 
+Galaxis Pro Performance Boost" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma4.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Galaxis Pro Performance Boost </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Blktop Rider Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma5.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Blktop Rider Sneakers For Men</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+ST Runner SD Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma6.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+ST Runner SD Sneakers For Men </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+SkateCat Drift Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma7.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+SkateCat Drift Sneakers For Men </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Terranova Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma8.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Terranova Sneakers For Men </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Sneakers For Men Brown" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma9.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Sneakers For Men Brown </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Softride Rift Speedsters" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma10.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Softride Rift Speedsters </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Puma Astroforge Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma11.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Puma Astroforge Sneakers </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Court Gamer Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma12.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Court Gamer Sneakers For Men</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)"WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="PUMA 
+Milenio Tech 2000 Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma13.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Milenio Tech 2000 Sneakers</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="PUMA 
+Blaze Lite Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma14.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Blaze Lite Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="PUMA 
+Amplifier Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma15.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Amplifier Sneakers </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Exotine 5.0 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma16.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Exotine 5.0 Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+	  </div>
+    
+    <div class="product-card" data-name="PUMA 
+Evoflex MaxGrip" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma17.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Evoflex MaxGrip </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Cricket Power Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma18.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Cricket Power Sneakers</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Puma Zestylite Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma19.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Puma Zestylite Sneakers</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="PUMA 
+Amplifier Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img1/puma20.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">PUMA 
+Amplifier Sneakers</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+<!-- ADIDAS -->
+
+    <div class="product-card" data-name="ADIDAS 
+RUNFALCON 5 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas1.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+RUNFALCON 5 Running Shoes </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+Iriz Icon ProSneaker" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas2.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+Iriz Icon ProSneaker </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+Basenew M Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas3.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+Basenew M Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+SNEAKOUT Sneakers For Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas4.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+SNEAKOUT Sneakers For Men</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+Flowsoft Sneaker Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas5.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+Flowsoft Sneaker Sneakers</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+CLOUDFOAM GO SHOES" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas6.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+CLOUDFOAM GO SHOES</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+OwntheGoO Sneaker" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas7.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+OwntheGoO Sneaker</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+ZAPCORE M Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas8.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+ZAPCORE M Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+CLOUD-PACE M Running" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas9.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+CLOUD-PACE M Running  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="ADIDAS 
+DURAMO SL M Running" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas10.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+DURAMO SL M Running </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+CLOUD-SPACE Running" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas11.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+CLOUD-SPACE Running </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+SPINYY SNEAKER Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas12.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+SPINYY SNEAKER Sneakers</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+DROP SHOT Tennis" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas13.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+DROP SHOT Tennis </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+Base-Strike Running" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas14.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+Base-Strike Running </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+CLOUD-GRIP Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas15.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+CLOUD-GRIP Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+STREET ICON PRO SNEAKER" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas16.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+STREET ICON PRO SNEAKER</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+ZAPCORE M Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas17.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+ZAPCORE M Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+ZAPID Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas18.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+ZAPID Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+
+    <div class="product-card" data-name="ADIDAS 
+CLOUD-MET M Running" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas19.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+CLOUD-MET M Running</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="ADIDAS 
+ULTRARUN 5 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img2/adidas20.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">ADIDAS 
+ULTRARUN 5 Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+<!-- NIKE -->
+
+    <div class="product-card" data-name="NIKE 
+SB Heritage Vulc Skateboard" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike1.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+SB Heritage Vulc Skateboard </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Promina Walking Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike2.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Promina Walking Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Court Royale 2 Next Nature" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike3.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Court Royale 2 Next Nature</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Revolution 8 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike4.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Revolution 8 Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Killshot 2 Leather Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike5.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Killshot 2 Leather Sneakers </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Quest 6 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike6.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Quest 6 Running Shoes </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Promina Walking Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike7.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Promina Walking Shoes </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Downshifter 13 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike8.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Downshifter 13 Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Downshifter 13 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike9.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Downshifter 13 Running Shoes </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+MC Trainer 2 Training" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike10.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+MC Trainer 2 Training</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Full Force Low Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike11.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Full Force Low Sneakers </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Journey Run Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike12.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Journey Run Running Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Court Vapor Lite 2" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike13.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Court Vapor Lite 2 </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Running Shoes For Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike14.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Running Shoes For Men </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Precision 7 Basketball" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike15.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Precision 7 Basketball </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Precision 7 Basketball Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike16.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Precision 7 Basketball Shoes</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+MC Trainer 2 Training" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike17.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+MC Trainer 2 Training</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+Winflo 11 GORE-TEX Running" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike18.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+Winflo 11 GORE-TEX Running </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+City Response Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike19.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+City Response Sneakers </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-name="NIKE 
+FULL FORCE LO Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img3/nike20.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">NIKE 
+FULL FORCE LO Sneakers </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+
+<!-- RED TAPE  -->
+
+
+    <div class="product-card" data-name="RED TAPE 
+Men's Sneakers | Style" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape1.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Men's Sneakers | Style</div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-name="RED TAPE 
+Casual Shoes|Elegantly" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape2.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Casual Shoes|Elegantly </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+    <div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape3.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Lifestyle Casual Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape4.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Lifestyle Casual Shoes  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Black and White Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape5.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Black and White Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape6.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Lifestyle Casual | Rounded" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape7.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Lifestyle Casual | Rounded   </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape8.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men   </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Sneakers for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape9.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Sneakers for Men | </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape10.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape11.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape12.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men |  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape13.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Casual Sneaker Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape14.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Casual Sneaker Shoes   </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape15.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Lifestyle Casual Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape16.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Lifestyle Casual Shoes  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+       </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape17.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+         </div>
+    </div>
+	  
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape18.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men   </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+        </div>
+    </div>
+	
+	<div class="product-card" data-name="RED TAPE 
+ETPU Athleisure Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape19.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+ETPU Athleisure Shoes  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+       </div>
+    </div>
+
+	<div class="product-card" data-name="RED TAPE 
+Athleisure Shoes for Men" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img4/redtape20.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">RED TAPE 
+Athleisure Shoes for Men  </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	
+	
+	
+	
+	
+	<!-- ASICS -->
+	
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-PULSE 16 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics1.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-PULSE 16 Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-CUMULUS 26 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics2.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-CUMULUS 26 Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+JOG 100S Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics3.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+JOG 100S Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-CUMULUS 26 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics4.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-CUMULUS 26 Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-CUMULUS 26 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics8.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-CUMULUS 26 Running Shoes     </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-EXCITE 10 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics10.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-EXCITE 10 Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+JAPAN S ST Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics11.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+JAPAN S ST Sneakers    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-PULSE 15 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics12.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-PULSE 15 Running Shoes   </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+LYTE CLASSIC Casuals" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics13.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+LYTE CLASSIC Casuals     </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+LYTE CLASSIC Casuals" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics14.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+LYTE CLASSIC Casuals    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GAME FF Tennis Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics15.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GAME FF Tennis Shoes     </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-COURTMOV" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics16.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-COURTMOV    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-PULSE 15 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics17.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-PULSE 15 Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+GEL-KAYANO 30 Running Shoes" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics18.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+GEL-KAYANO 30 Running Shoes    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+JAPAN S ST Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics19.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+JAPAN S ST Sneakers     </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+	
+	<div class="product-card" data-name="Asics 
+JAPAN S ST Sneakers" data-price="499">
+	 <div class="off-badge">50% OFF</div>
+      <img src="img6/asics20.webp" onclick="openImagePopup(this.src)">
+      <div class="product-name">Asics 
+JAPAN S ST Sneakers    </div>
+      <div class="product-price">₹499</div>
+      <div class="product-buttons">
+        <button class="btn2 btn-buy2" onclick="openSizePopup(event)">Buy Now</button>
+        <button class="btn2 btn-wa2" onclick="openSizePopup(event)">WhatsApp</button>
+      </div>
+    </div>
+	
+  
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="title">Why Choose Us?</h2>
+
+  <div class="features">
+    <div class="card"><h3>Premium Quality</h3><p>Best materials with long life.</p></div>
+    <div class="card"><h3>Fast Shipping</h3><p>Delivery within 2–4 days.</p></div>
+    <div class="card"><h3>Cash on Delivery</h3><p>Available for selected locations.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="title">Customer Reviews</h2>
+
+  <div class="review">⭐⭐⭐⭐⭐ "Quality is awesome! Worth the money." — Rahul</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Fast delivery & premium packing." — Sneha</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Product exactly same as shown." — Imran</div>
+  <div class="review">⭐⭐⭐⭐ "Nice material and stylish." — Kiran</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Loved it!" — Arjun</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Best for daily use." — Meera</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Good quality." — Sunil</div>
+  <div class="review">⭐⭐⭐⭐ "Beautiful design." — Ruchi</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Perfect fit." — Varun</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Fully satisfied." — Payal</div>
+  <div class="review">⭐⭐⭐⭐⭐ "Mast product!" — Jatin</div>
+  <div class="review">⭐⭐⭐⭐ "Nice and premium." — Neha</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer animate-footer" id="footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div>
+      <h4>Shoes Box Jaipur</h4>
+      <p>Premium Quality Shoes at Best Price</p>
+
+      <!-- TRUST -->
+      <div class="trust">
+        <span>✔ 100% Genuine</span>
+        <span>🔒 Secure Payment</span>
+        <span>🚚 Fast Delivery</span>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div>
+      <h4>Payment Options</h4>
+      <div class="payments">
+        <span>💵 COD</span>
+        <span>📱 UPI</span>
+        <span>💳 Card</span>
+        <span>🏦 NetBanking</span>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div>
+      <h4>Get Offers</h4>
+      <input class="newsletter" type="email" placeholder="Enter email">
+      <button class="subscribe-btn">Subscribe</button>
+    </div>
+
+    <!-- MAP -->
+    <div>
+      <h4>Location</h4>
+      <iframe src="https://www.google.com/maps?q=Jaipur,Rajasthan&output=embed"></iframe>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 • Shoes Box Jaipur • All Rights Reserved
+  </div>
+</footer>
+
+<!-- CART ICON -->
+<div class="cart-icon">
+  🛒 <span id="cartCount">0</span>
+</div>
+
+<!-- WHATSAPP -->
+<a onclick="sendWhatsApp()" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<div id="sizePopup" class="popup-overlay">
+  <div class="popup-box">
+
+    <span class="close-btn" onclick="closeSizePopup()">×</span>
+
+    <h4 id="popupProductName"></h4>
+    <h4 id="popupProductPrice"></h4>
+
+    <div class="sizes">
+      <span onclick="selectSize(6)">6</span>
+      <span onclick="selectSize(7)">7</span>
+      <span onclick="selectSize(8)">8</span>
+      <span onclick="selectSize(9)">9</span>
+      <span onclick="selectSize(10)">10</span>
+    </div>
+
+    <div class="action-btns">
+      <button id="buyBtn" onclick="finalBuy()" disabled>Buy Now</button>
+      <button id="waBtn" onclick="finalWA()" disabled>WhatsApp</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let productName = "";
+let productPrice = "";
+let selectedSize = "";
+let whatsappNumber = "919694332394";
+
+/* OPEN POPUP FOR ANY PRODUCT */
+function openSizePopup(event){
+  const card = event.target.closest(".product-card");
+
+  productName = card.dataset.name;
+  productPrice = card.dataset.price;
+
+  document.getElementById("popupProductName").innerText = productName;
+  document.getElementById("popupProductPrice").innerText = "₹" + productPrice;
+
+  selectedSize = "";
+  document.querySelectorAll(".sizes span").forEach(el=>{
+    el.classList.remove("active");
+  });
+
+  document.getElementById("buyBtn").disabled = true;
+  document.getElementById("waBtn").disabled = true;
+
+  document.getElementById("sizePopup").style.display = "flex";
+}
+
+/* CLOSE POPUP */
+function closeSizePopup(){
+  document.getElementById("sizePopup").style.display = "none";
+}
+
+/* SIZE SELECT */
+function selectSize(size){
+  selectedSize = size;
+
+  document.querySelectorAll(".sizes span").forEach(el=>{
+    el.classList.remove("active");
+  });
+  event.target.classList.add("active");
+
+  document.getElementById("buyBtn").disabled = false;
+  document.getElementById("waBtn").disabled = false;
+}
+
+/* BUY NOW */
+function finalBuy(){
+  window.location.href =
+    "order.html?name=" + encodeURIComponent(productName) +
+    "&price=" + productPrice +
+    "&size=" + selectedSize;
+}
+
+/* WHATSAPP */
+function finalWA(){
+  const msg =
+    `Hi, I want to order:\n` +
+    `Product: ${productName}\n` +
+    `Price: ₹${productPrice}\n` +
+    `Size: ${selectedSize}`;
+
+  window.open(
+    "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+}
+
+
+function sendWhatsApp(){
+  let msg = "Hello Shoes Box Jaipur 👟%0A"
+          + "I want to place an order.%0A"
+          + "Please share details.";
+  window.open("https://wa.me/919694332394?text="+msg,"_blank");
+}
+
+/* FOOTER ANIMATION */
+window.addEventListener("scroll",()=>{
+  const f=document.getElementById("footer");
+  if(f.getBoundingClientRect().top < window.innerHeight-100){
+    f.classList.add("show");
+  }
+});
+
+
+function openImagePopup(src){
+  document.getElementById("popupImage").src = src;
+  document.getElementById("imagePopup").style.display = "flex";
+}
+
+function closeImagePopup(){
+  document.getElementById("imagePopup").style.display = "none";
+}
+
+</script>
+
+
+
+<!-- IMAGE POPUP -->
+<div id="imagePopup" class="image-popup" onclick="closeImagePopup()">
+  <span class="close-btn">&times;</span>
+  <img id="popupImage">
+</div>
+
+</body>
+</html>
